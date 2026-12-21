@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TypeScript Cheat Sheet</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:#172438;font:13px Arial,sans-serif}main{max-width:1500px;margin:auto;padding:16px}header{background:#17345d;color:white;padding:16px;border-radius:6px}h1{font-size:25px;margin:0 0 5px}header p{margin:5px 0}.grid{columns:3 340px;column-gap:10px;margin-top:10px}section{break-inside:avoid;display:inline-block;width:100%;background:white;border:1px solid #b8c7d9;border-radius:5px;margin:0 0 10px;overflow:hidden}h2{background:#244b78;color:white;font-size:14px;margin:0;padding:7px 9px}.body{padding:8px}p{margin:0 0 6px;line-height:1.35}small{font-weight:bold;color:#365b83;text-transform:uppercase;font-size:10px;letter-spacing:.6px}pre{margin:3px 0 8px;padding:7px;background:#edf3f9;border-left:3px solid #6b94bd;font:11.5px/1.4 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre:last-child{margin-bottom:0}.example{background:#f6f8fa;border-color:#8da5b8}footer{font-size:11px;color:#40536b}@media print{@page{size:A4 landscape;margin:7mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}.grid{columns:3;column-gap:6px}section{margin-bottom:6px}pre{font-size:8pt}h2{font-size:10pt}body{font-size:9pt}}@media screen{body{background:#e8eef5}.grid{column-gap:16px;margin-top:16px}section{border:1px solid #c1cddd;border-radius:10px;margin-bottom:16px;background:linear-gradient(145deg,#fff,#f9fbfe);box-shadow:0 3px 0 #c1cddd,0 6px 12px rgba(23,52,93,.13),inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease}h2{background:linear-gradient(155deg,#37669a,#244b78);box-shadow:inset 0 1px 0 #ffffff30}header{border-radius:10px;box-shadow:0 3px 0 #102746,0 6px 12px #17345d22}pre{border-radius:4px;box-shadow:inset 0 1px 3px #17345d0d}}@media screen and (hover:hover) and (prefers-reduced-motion:no-preference){section:hover{transform:translateY(-2px);box-shadow:0 4px 0 #c1cddd,0 9px 16px #17345d26}}</style><main><header><h1>TypeScript | Quick Revision</h1><p>Syntax · runnable examples · software testing</p><p>Setup: <code>npm i -D typescript tsx</code> · Save each example separately as <code>demo.ts</code> · Run: <code>npx tsx demo.ts</code> · Type-check: <code>npx tsc --noEmit --strict --target ES2022 demo.ts</code></p><p>Vitest: <code>npm i -D vitest</code> · <code>npx vitest run</code> | Jest requires TypeScript configuration (e.g. ts-jest).</p></header><div class="grid"><section><h2>01 Data types</h2><div class="body"><p>Use explicit types or let TS infer them.</p><small>Syntax</small><pre>let name: string = value;
+let items: number[] = [];</pre><small>Example</small><pre class="example">const user: string = &quot;Admin&quot;;
+let age: number = 25;
+const active: boolean = true;
+const scores: number[] = [10, 20];
+const empty: null = null;
+let missing: undefined;
+const input: unknown = &quot;hello&quot;;
+console.log(user, age, active, scores);</pre></div></section><section><h2>02 Casting &amp; conversion</h2><div class="body"><p>as changes the static type; Number/String convert values.</p><small>Syntax</small><pre>value as Type;
+Number(value); String(value);</pre><small>Example</small><pre class="example">const raw: unknown = &quot;42&quot;;
+const text = raw as string;
+const n = Number(text);
+console.log(n + 1, String(n));</pre></div></section><section><h2>03 Tuples</h2><div class="body"><p>Fixed positions with specified types.</p><small>Syntax</small><pre>const pair: [Type1, Type2] = [a, b];</pre><small>Example</small><pre class="example">const user: [number, string] = [1, &quot;Admin&quot;];
+const [id, name] = user;
+console.log(id, name);</pre></div></section><section><h2>04 Sets</h2><div class="body"><p>Store unique values.</p><small>Syntax</small><pre>new Set&lt;Type&gt;(values);</pre><small>Example</small><pre class="example">const ids = new Set&lt;number&gt;([1, 1, 2]);
+ids.add(3);
+ids.delete(1);
+console.log(ids.has(2), ids.size);</pre></div></section><section><h2>05 Dictionaries</h2><div class="body"><p>Use Record for objects; Map for dynamic keys.</p><small>Syntax</small><pre>Record&lt;KeyType, ValueType&gt;
+new Map&lt;KeyType, ValueType&gt;();</pre><small>Example</small><pre class="example">const roles: Record&lt;string, string&gt; = {
+  admin: &quot;Full access&quot;
+};
+roles.guest = &quot;Read only&quot;;
+const users = new Map&lt;number, string&gt;();
+users.set(1, &quot;Admin&quot;);
+console.log(roles.admin, users.get(1));</pre></div></section><section><h2>06 If / else</h2><div class="body"><p>Use === for strict equality; &amp;&amp;, ||, ! for logic.</p><small>Syntax</small><pre>if (condition) { ... }
+else if (condition) { ... }
+else { ... }</pre><small>Example</small><pre class="example">const userName = &quot;Admin&quot;;
+if (userName.toLowerCase() === &quot;admin&quot;) {
+  console.log(&quot;Welcome ...&quot;);
+} else {
+  console.log(&quot;No Entry...&quot;);
+}</pre></div></section><section><h2>07 Try / catch / finally</h2><div class="body"><p>Catch exceptions; finally runs on exit.</p><small>Syntax</small><pre>try { ... } catch (error) { ... }
+finally { ... }</pre><small>Example</small><pre class="example">try {
+  throw new Error(&quot;Login failed&quot;);
+} catch (error) {
+  if (error instanceof Error)
+    console.log(error.message);
+} finally {
+  console.log(&quot;Cleanup&quot;);
+}</pre></div></section><section><h2>08 Match → switch</h2><div class="body"><p>TS has no Python match statement; use switch for value cases.</p><small>Syntax</small><pre>switch (value) {
+  case x: ...; break;
+  default: ...;
+}</pre><small>Example</small><pre class="example">const status = String(&quot;PASS&quot;);
+switch (status) {
+  case &quot;PASS&quot;: console.log(&quot;Passed&quot;); break;
+  case &quot;FAIL&quot;: console.log(&quot;Failed&quot;); break;
+  default: console.log(&quot;Unknown&quot;);
+}</pre></div></section><section><h2>09 While loop</h2><div class="body"><p>Repeat while a condition is true.</p><small>Syntax</small><pre>while (condition) { ... }</pre><small>Example</small><pre class="example">let i = 0;
+while (i &lt; 3) {
+  console.log(i);
+  i++;
+}</pre></div></section><section><h2>10 For loops</h2><div class="body"><p>for: counter; for...of: values; for...in: keys.</p><small>Syntax</small><pre>for (let i = 0; i &lt; n; i++) { ... }
+for (const v of items) { ... }
+for (const k in obj) { ... }</pre><small>Example</small><pre class="example">for (let i = 0; i &lt; 2; i++) console.log(i);
+for (const tab of [&quot;Home&quot;, &quot;Settings&quot;])
+  console.log(tab);
+for (const key in { id: 1 }) console.log(key);</pre></div></section><section><h2>11 Functions</h2><div class="body"><p>Type parameters and return values; ? marks optional.</p><small>Syntax</small><pre>function fn(x: T): R { ... }
+const fn = (x: T): R =&gt; expression;</pre><small>Example</small><pre class="example">function greet(name: string = &quot;Guest&quot;): string {
+  return `Hello ${name}`;
+}
+const add = (a: number, b: number): number =&gt; a+b;
+console.log(greet(), add(2, 3));</pre></div></section><section><h2>12 Unions &amp; narrowing</h2><div class="body"><p>Use | for alternatives; guards narrow the type.</p><small>Syntax</small><pre>type T = A | B;
+if (typeof x === &quot;string&quot;) { ... }</pre><small>Example</small><pre class="example">function show(x: string | number): string {
+  return typeof x === &quot;string&quot;
+    ? x.toUpperCase() : x.toFixed(2);
+}
+console.log(show(&quot;pass&quot;), show(42));</pre></div></section><section><h2>13 Interface vs type</h2><div class="body"><p>Both describe shapes; type also supports unions; interfaces can merge.</p><small>Syntax</small><pre>interface User { id: number }
+type Status = &quot;PASS&quot; | &quot;FAIL&quot;;</pre><small>Example</small><pre class="example">interface User { id: number; name?: string }
+type Result = &quot;PASS&quot; | &quot;FAIL&quot;;
+const u: User = { id: 1 };
+const result: Result = &quot;PASS&quot;;
+console.log(u.name ?? &quot;Guest&quot;, result);</pre></div></section><section><h2>14 Arrays &amp; objects</h2><div class="body"><p>map transforms; filter selects; find returns first match.</p><small>Syntax</small><pre>arr.map(fn); arr.filter(fn); arr.find(fn);
+const copy = { ...obj };</pre><small>Example</small><pre class="example">const nums = [1, 2, 3];
+console.log(nums.map(n =&gt; n * 2));
+console.log(nums.filter(n =&gt; n &gt; 1));
+console.log(nums.find(n =&gt; n === 2));
+const obj = { id: 1 };
+console.log({ ...obj, active: true });</pre></div></section><section><h2>15 Generics</h2><div class="body"><p>Reuse code while preserving types.</p><small>Syntax</small><pre>function fn&lt;T&gt;(x: T): T { return x; }</pre><small>Example</small><pre class="example">function first&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+console.log(first&lt;string&gt;([&quot;Home&quot;, &quot;Login&quot;]));</pre></div></section><section><h2>16 Async / await</h2><div class="body"><p>Await promises inside async functions.</p><small>Syntax</small><pre>async function fn(): Promise&lt;T&gt; { ... }
+const result = await promise;</pre><small>Example</small><pre class="example">async function login(): Promise&lt;string&gt; {
+  return &quot;PASS&quot;;
+}
+async function run() {
+  console.log(await login());
+}
+run();</pre></div></section><section><h2>17 Modules</h2><div class="body"><p>Export reusable code; import it from another file.</p><small>Syntax</small><pre>export const x = value;
+import { x } from &quot;./file&quot;;</pre><small>Example</small><pre class="example">// utils.ts
+export const add = (a: number, b: number) =&gt; a+b;
+// main.ts (separate file)
+import { add } from &quot;./utils&quot;;
+console.log(add(2, 3));</pre></div></section><section><h2>18 Vitest / Jest</h2><div class="body"><p>test defines a case; expect checks actual vs expected.</p><small>Syntax</small><pre>test(&quot;name&quot;, () =&gt; {
+  expect(actual).toBe(expected);
+});</pre><small>Example</small><pre class="example">// login.test.ts (Vitest)
+import { test, expect } from &quot;vitest&quot;;
+test(&quot;admin login&quot;, () =&gt; {
+  expect(&quot;Admin&quot;.toLowerCase()).toBe(&quot;admin&quot;);
+});
+// Jest: import from &quot;@jest/globals&quot; instead.</pre></div></section></div><footer>Python → TypeScript: print → console.log · dict → Record / Map · except → catch · match → switch (value matching only) · None → null / undefined. Syntax templates are illustrative; examples are independent.</footer></main></html>

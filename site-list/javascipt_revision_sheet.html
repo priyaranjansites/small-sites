@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A concise JavaScript syntax and examples cheat sheet.">
+  <title>JavaScript Cheat Sheet</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #24231f;
+      background: #f6f5f0;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #716f67;
+      --line: #e2dfd5;
+      --accent: #bd5838;
+      --code: #eeece5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main, footer { width: min(940px, calc(100% - 36px)); margin-inline: auto; }
+    header { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+    header p { color: var(--muted); margin: 8px 0 0; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.06em; }
+    h1 span { color: var(--accent); }
+    main { padding: 24px 0 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: 14px; }
+    section { padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: #fffefa; }
+    h2 { margin: 0 0 8px; font-size: 1.1rem; }
+    section p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    h3 { margin: 12px 0 5px; font-size: .72rem; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+    pre { margin: 0; padding: 11px 12px; overflow-x: auto; border-radius: 6px; background: var(--code); font: .82rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .note { margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--accent); background: #f0e9df; }
+    .note p { margin: 4px 0 0; }
+    footer { padding: 16px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JavaScript <span>cheat sheet</span></h1>
+    <p>Core syntax, small examples, and useful reminders. Run examples in a browser console or Node.js.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <section>
+        <h2>1. Data types</h2>
+        <p>Primitives include string, number, bigint, boolean, undefined, symbol, and null. Objects include arrays and functions.</p>
+        <h3>Syntax</h3>
+        <pre><code>const value = "hello";
+typeof value;</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const values = ["text", 42, true, undefined, null, { id: 1 }];
+console.log(values.map(value =&gt; typeof value));
+// "object" is returned for null (a historical JavaScript quirk).</code></pre>
+      </section>
+
+      <section>
+        <h2>2. Type conversion (casting)</h2>
+        <p>Use explicit conversion to make the result clear. Avoid relying on implicit coercion.</p>
+        <h3>Syntax</h3>
+        <pre><code>Number(value);
+String(value);
+Boolean(value);</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const input = "42";
+console.log(Number(input) + 1);       // 43
+console.log(String(42));              // "42"
+console.log(Boolean(""));             // false
+console.log(parseInt("12px", 10));     // 12</code></pre>
+      </section>
+
+      <section>
+        <h2>3. Tuples</h2>
+        <p>JavaScript has no built-in tuple type. Use an array by convention when values have fixed positions.</p>
+        <h3>Syntax</h3>
+        <pre><code>const pair = [value1, value2];
+const [first, second] = pair;</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const userEntry = ["Mina", 28];
+const [name, age] = userEntry;
+console.log(`${name} is ${age}`);</code></pre>
+      </section>
+
+      <section>
+        <h2>4. Sets</h2>
+        <p>A <code>Set</code> stores unique values and preserves insertion order.</p>
+        <h3>Syntax</h3>
+        <pre><code>const values = new Set(iterable);
+values.add(item);
+values.has(item);</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const tags = new Set(["js", "web", "js"]);
+tags.add("learn");
+console.log([...tags]);        // ["js", "web", "learn"]
+console.log(tags.has("web"));  // true</code></pre>
+      </section>
+
+      <section>
+        <h2>5. Dictionaries: objects and Map</h2>
+        <p>Use objects for records with string or symbol keys; use <code>Map</code> for a general key-value collection.</p>
+        <h3>Syntax</h3>
+        <pre><code>const record = { key: value };
+const map = new Map([[key, value]]);</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const person = { name: "Ari", age: 31 };
+console.log(person.name);
+
+const scores = new Map([["Ari", 95]]);
+scores.set("Lee", 88);
+console.log(scores.get("Lee"));</code></pre>
+      </section>
+
+      <section>
+        <h2>6. Conditional statements</h2>
+        <p>Use <code>if / else if / else</code> for branching. Prefer strict comparisons such as <code>===</code>.</p>
+        <h3>Syntax</h3>
+        <pre><code>if (condition) {
+  // ...
+} else {
+  // ...
+}</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const userName = "Admin";
+if (userName.toLowerCase() === "admin") {
+  console.log("Welcome!");
+} else {
+  console.log("No entry.");
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>7. Error handling</h2>
+        <p>JavaScript uses <code>try / catch / finally</code>, not <code>try / except</code>.</p>
+        <h3>Syntax</h3>
+        <pre><code>try {
+  // code that may throw
+} catch (error) {
+  // handle error
+} finally {
+  // optional cleanup
+}</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>try {
+  JSON.parse("{bad json}");
+} catch (error) {
+  console.log("Could not parse JSON:", error.name);
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>8. Match-like branching</h2>
+        <p>JavaScript has no <code>match</code> statement. Use <code>switch</code> for exact-value branches; include <code>break</code>.</p>
+        <h3>Syntax</h3>
+        <pre><code>switch (value) {
+  case option:
+    // ...
+    break;
+  default:
+    // ...
+}</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const role = "editor";
+switch (role) {
+  case "admin":
+    console.log("Full access");
+    break;
+  case "editor":
+    console.log("Can edit");
+    break;
+  default:
+    console.log("Read only");
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>9. While loop</h2>
+        <p>Repeats while its condition is true. Change the condition inside the loop to avoid an infinite loop.</p>
+        <h3>Syntax</h3>
+        <pre><code>while (condition) {
+  // update state
+}</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>let count = 1;
+while (count &lt;= 3) {
+  console.log(count);
+  count++;
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>10. For loops</h2>
+        <p>Use <code>for...of</code> to iterate values; use a classic <code>for</code> loop when you need an index.</p>
+        <h3>Syntax</h3>
+        <pre><code>for (const value of iterable) { /* ... */ }
+for (let i = 0; i &lt; length; i++) { /* ... */ }</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const colors = ["red", "blue"];
+for (const color of colors) console.log(color);
+
+for (let i = 0; i &lt; colors.length; i++) {
+  console.log(i, colors[i]);
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>11. Functions</h2>
+        <p>Functions can be declared or written as expressions. Arrow functions are handy for short callbacks.</p>
+        <h3>Syntax</h3>
+        <pre><code>function name(parameter = defaultValue) {
+  return result;
+}
+const arrow = parameter =&gt; result;</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>function greet(name = "friend") {
+  return `Hello, ${name}!`;
+}
+const double = number =&gt; number * 2;
+
+console.log(greet("Sam"));
+console.log(double(4));</code></pre>
+      </section>
+
+      <section>
+        <h2>12. Quick rules</h2>
+        <p>These habits prevent common JavaScript surprises.</p>
+        <h3>Syntax</h3>
+        <pre><code>const fixedBinding = value;
+let changingBinding = value;
+a === b; // strict equality</code></pre>
+        <h3>Runnable example</h3>
+        <pre><code>const items = ["a", "b"]; // prefer const by default
+let total = 0;
+for (const item of items) total += item.length;
+
+console.log(total);         // 2
+console.log(0 === "0");     // false</code></pre>
+      </section>
+    </div>
+
+    <aside class="note">
+      <strong>Remember</strong>
+      <p><code>const</code> prevents reassignment of the binding, not mutation of an object or array. Use <code>let</code> when reassignment is needed; avoid <code>var</code> in modern code.</p>
+    </aside>
+  </main>
+
+  <footer>JavaScript fundamentals · Examples are plain JavaScript with no dependencies.</footer>
+</body>
+</html>
